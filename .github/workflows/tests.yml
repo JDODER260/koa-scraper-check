@@ -1,0 +1,31 @@
+name: Tests
+
+# Everything here is done in under a minute. Keep it so.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["22", "24", "26"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: "${{ matrix.node }}"}
+      - run: npm ci
+      - run: npm test
+      - run: npx tsc --noEmit --strict --module nodenext --target es2022 --skipLibCheck index.d.ts tests/types.mts

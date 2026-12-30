@@ -1,0 +1,66 @@
+{
+  "name": "koa-scraper-check",
+  "version": "0.1.0",
+  "description": "An \"Are you human?\" page for the visitors of your Koa site who look like scrapers and AI crawlers, and only for them.",
+  "keywords": [
+    "koa",
+    "middleware",
+    "scraper",
+    "bot",
+    "bot-detection",
+    "ai-crawler",
+    "gptbot",
+    "turnstile",
+    "hcaptcha",
+    "recaptcha",
+    "captcha",
+    "rate-limit"
+  ],
+  "license": "MIT",
+  "author": "JDODER260",
+  "homepage": "https://github.com/JDODER260/koa-scraper-check#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JDODER260/koa-scraper-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JDODER260/koa-scraper-check/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "commonjs",
+  "sideEffects": false,
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.d.ts",
+    "CHANGELOG.md",
+    "DISCLAIMER.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "scraper-check": "^0.1.1"
+  },
+  "peerDependencies": {
+    "koa": ">=2.13"
+  },
+  "devDependencies": {
+    "@types/koa": "^3.0.0",
+    "@types/node": "^20.19.43",
+    "koa": "^3.3.0",
+    "koa-helmet": "^8.0.0",
+    "koa-mount": "^4.0.0",
+    "koa2": "npm:koa@^2.16.0",
+    "typescript": "^6.0.3"
+  }
+}
