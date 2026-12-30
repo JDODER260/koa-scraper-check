@@ -29,3 +29,5 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npx tsc --noEmit --strict --module nodenext --target es2022 --skipLibCheck index.d.ts tests/types.mts
+      - run: npx --yes publint --strict
+        if: matrix.node == '24'

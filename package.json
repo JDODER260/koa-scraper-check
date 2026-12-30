@@ -41,6 +41,7 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "index.js",
     "index.d.ts",
     "CHANGELOG.md",
     "DISCLAIMER.md"
